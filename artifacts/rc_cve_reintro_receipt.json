@@ -1,0 +1,258 @@
+{
+  "schema": "connectome.trust_audit.cve_reintro.v1",
+  "ok": true,
+  "passed": true,
+  "verdict": "PASS_ALL_BUGS_CAUGHT",
+  "repo_root": ".",
+  "target": "openssh/openssh-portable V_10_6_P2 (OpenSSH_10.6p2)",
+  "upstream_commit": "d449e662b6b8b8cb20e852d8084c269af1c5e8f1",
+  "total_cases": 12,
+  "passed_cases": 12,
+  "failed_cases": 0,
+  "silent_pass_mirages": 0,
+  "compile_errors": 0,
+  "live_repo_unchanged": true,
+  "cases": [
+    {
+      "case_id": "H01",
+      "advisory_id": "CVE-2026-123158",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "target_file": "auth-passwd.c",
+      "target_files": [
+        "auth-passwd.c"
+      ],
+      "patch": "patches/H01.diff",
+      "patch_sha256": "d0dd29f8941da490cbbaf5d7678d5418bc58d480113785b65a425121b430f4b4",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 42,
+      "matched_tokens": [
+        "WITNESS_H01_PASSWD_SHORT_HASH_BYPASS"
+      ],
+      "missing_tokens": [],
+      "stderr_tail": "WITNESS_FAILURE WITNESS_H01_PASSWD_SHORT_HASH_BYPASS: sys_auth_passwd accepted short locked hash (< MIN_PASSWORD_HASH_LEN)"
+    },
+    {
+      "case_id": "H02",
+      "advisory_id": "CVE-2026-106586",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "target_file": "auth-options.c",
+      "target_files": [
+        "auth-options.c"
+      ],
+      "patch": "patches/H02.diff",
+      "patch_sha256": "cfe180d320124797ba8a2db284eaeee228ef904000d380bb5d85322a4de13012",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 42,
+      "matched_tokens": [
+        "WITNESS_H02_AUTHOPT_RESTRICT_DROP"
+      ],
+      "missing_tokens": [],
+      "stderr_tail": "WITNESS_FAILURE WITNESS_H02_AUTHOPT_RESTRICT_DROP: sshauthopt_merge dropped restricted flag"
+    },
+    {
+      "case_id": "H03",
+      "advisory_id": "CVE-2026-106587",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "target_file": "servconf.c",
+      "target_files": [
+        "servconf.c"
+      ],
+      "patch": "patches/H03.diff",
+      "patch_sha256": "567f27ce02071a3d7be85d524177be374af856a052561b4895f43e67d6ff8c1c",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 42,
+      "matched_tokens": [
+        "WITNESS_H03_SERVCONF_NONE_NOT_CLEARED"
+      ],
+      "missing_tokens": [],
+      "stderr_tail": "WITNESS_FAILURE WITNESS_H03_SERVCONF_NONE_NOT_CLEARED: copy_set_server_options(preauth=1) left literal \"none\""
+    },
+    {
+      "case_id": "H04",
+      "advisory_id": "CVE-2026-73283",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "target_file": "serverloop.c",
+      "target_files": [
+        "serverloop.c"
+      ],
+      "patch": "patches/H04.diff",
+      "patch_sha256": "424d7f436d898ccc8d13998be8ed886698bd949c35a4b1ce60e504e82c66c1c6",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 42,
+      "matched_tokens": [
+        "WITNESS_H04_TUN_RESTRICT_BYPASS"
+      ],
+      "missing_tokens": [],
+      "stderr_tail": "WITNESS_FAILURE WITNESS_H04_TUN_RESTRICT_BYPASS: server_request_tun permitted tunnel when auth_opts->restricted == 1"
+    },
+    {
+      "case_id": "H05",
+      "advisory_id": "CVE-2025-26466",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "target_file": "packet.c",
+      "target_files": [
+        "packet.c"
+      ],
+      "patch": "patches/H05.diff",
+      "patch_sha256": "3a2079a27a8de020ad06aad171fe59c0e26090a1c59adec634080c591bd15361",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 42,
+      "matched_tokens": [
+        "WITNESS_H05_PREAUTH_PING_PONG"
+      ],
+      "missing_tokens": [],
+      "stderr_tail": "WITNESS_FAILURE WITNESS_H05_PREAUTH_PING_PONG: ssh_packet_read_poll_seqnr replied with PONG during preauth/rekeying"
+    },
+    {
+      "case_id": "H06",
+      "advisory_id": "CVE-2023-48795",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "target_file": "kex.c",
+      "target_files": [
+        "kex.c",
+        "packet.c"
+      ],
+      "patch": "patches/H06.diff",
+      "patch_sha256": "a1c4010702e5e9d765a010cf3ddb657da0ba6ea0f95572abf3dabf0776d01a59",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 42,
+      "matched_tokens": [
+        "WITNESS_H06_STRICT_KEX_EXTRANEOUS"
+      ],
+      "missing_tokens": [],
+      "stderr_tail": "WITNESS_FAILURE WITNESS_H06_STRICT_KEX_EXTRANEOUS: strict KEX failed to reject extraneous SSH2_MSG_IGNORE during initial KEX"
+    },
+    {
+      "case_id": "H07",
+      "advisory_id": "CVE-2025-32728",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "target_file": "session.c",
+      "target_files": [
+        "session.c"
+      ],
+      "patch": "patches/H07.diff",
+      "patch_sha256": "c88f28c3d98c060bed1b8efc4a12fb208f040cea53e35051ba95a3fe1756e85f",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 42,
+      "matched_tokens": [
+        "WITNESS_H07_DISABLE_FORWARDING_BYPASS"
+      ],
+      "missing_tokens": [],
+      "stderr_tail": "WITNESS_FAILURE WITNESS_H07_DISABLE_FORWARDING_BYPASS: session forwarding permitted with options.disable_forwarding == 1"
+    },
+    {
+      "case_id": "H08",
+      "advisory_id": "CVE-2025-26465",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "target_file": "sshconnect2.c",
+      "target_files": [
+        "sshconnect2.c"
+      ],
+      "patch": "patches/H08.diff",
+      "patch_sha256": "ee4e577a671f8ea610271750e9232777bda123129debe67318de670c9514ffec",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 42,
+      "matched_tokens": [
+        "WITNESS_H08_HOSTKEY_VERIFY_RC_BYPASS"
+      ],
+      "missing_tokens": [],
+      "stderr_tail": "WITNESS_FAILURE WITNESS_H08_HOSTKEY_VERIFY_RC_BYPASS: verify_host_key_callback accepted host key when verify_host_key returned -2"
+    },
+    {
+      "case_id": "H09",
+      "advisory_id": "CVE-2025-61985",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "target_file": "misc.c",
+      "target_files": [
+        "misc.c"
+      ],
+      "patch": "patches/H09.diff",
+      "patch_sha256": "4ba8e4973a7d913ec443cb66c3bff6febec1eefc828e4a3431943919be35b091",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 42,
+      "matched_tokens": [
+        "WITNESS_H09_URLDECODE_NUL_BYPASS"
+      ],
+      "missing_tokens": [],
+      "stderr_tail": "WITNESS_FAILURE WITNESS_H09_URLDECODE_NUL_BYPASS: urldecode accepted percent-encoded NUL (%00) in ssh:// URI"
+    },
+    {
+      "case_id": "H10",
+      "advisory_id": "CVE-2026-35386",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "target_file": "readconf.c",
+      "target_files": [
+        "readconf.c"
+      ],
+      "patch": "patches/H10.diff",
+      "patch_sha256": "003e8b8e1362a2a15f7ba588dbd16684aeb0b7fa6a67372469b68d22ac6e4120",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 42,
+      "matched_tokens": [
+        "WITNESS_H10_RUSER_OPT_INJECT"
+      ],
+      "missing_tokens": [],
+      "stderr_tail": "WITNESS_FAILURE WITNESS_H10_RUSER_OPT_INJECT: ssh_valid_ruser accepted whitespace followed by '-' option injection"
+    },
+    {
+      "case_id": "H11",
+      "advisory_id": "CVE-2024-7594",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "target_file": "sshkey.c",
+      "target_files": [
+        "sshkey.c"
+      ],
+      "patch": "patches/H11.diff",
+      "patch_sha256": "860ac4a284f82aec9f2f9b3f7761c4384e138f911c4e318506515ce3254c8bf0",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 42,
+      "matched_tokens": [
+        "WITNESS_H11_CERT_EMPTY_PRINCIPALS"
+      ],
+      "missing_tokens": [],
+      "stderr_tail": "WITNESS_FAILURE WITNESS_H11_CERT_EMPTY_PRINCIPALS: sshkey_cert_check_authority accepted certificate with nprincipals == 0"
+    },
+    {
+      "case_id": "H12",
+      "advisory_id": "CVE-2026-73281",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "target_file": "ssh-agent.c",
+      "target_files": [
+        "ssh-agent.c"
+      ],
+      "patch": "patches/H12.diff",
+      "patch_sha256": "a7f407b70e1f15446523273370949f443aac4674f68620d7c242584233152559",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 42,
+      "matched_tokens": [
+        "WITNESS_H12_LOCKED_AGENT_EXT_BYPASS"
+      ],
+      "missing_tokens": [],
+      "stderr_tail": "WITNESS_FAILURE WITNESS_H12_LOCKED_AGENT_EXT_BYPASS: process_extension allowed 'query' extension while agent was locked"
+    }
+  ]
+}

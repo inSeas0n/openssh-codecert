@@ -1,0 +1,110 @@
+{
+  "schema_version": "openssh-codecert-verify-all-v1",
+  "project": "OpenSSHCodeCert",
+  "version": "1.0.0",
+  "target": "openssh/openssh-portable V_10_6_P2",
+  "ok": true,
+  "verdict": "PASS_ALL_VERIFIED",
+  "pins": {
+    "upstream_tag": "V_10_6_P2",
+    "upstream_commit": "d449e662b6b8b8cb20e852d8084c269af1c5e8f1",
+    "upstream_pinned_files_count": 17,
+    "upstream_pin_ok": true,
+    "constellation_core_version": "1.4.0",
+    "constellation_core_sha256": "7cff7b5aa04aeda8a9879a4b6f2dfd53acd5d7cc4a79c8c634dce6f159ba145d",
+    "constellation_core_pin_ok": true
+  },
+  "lean": {
+    "lake_build_ok": true,
+    "verify_axioms_ok": true,
+    "audited_public_theorems": 136,
+    "zero_axiom_theorems": 132,
+    "propext_only_theorems": 4,
+    "forbidden_axiom_count": 0,
+    "per_module_axioms": {
+      "OpenSSHCodeCert.Proofs.Slot1Auth": {
+        "zero_axiom": 9,
+        "propext": 0,
+        "total": 9
+      },
+      "OpenSSHCodeCert.Proofs.Slot2Transport": {
+        "zero_axiom": 7,
+        "propext": 2,
+        "total": 9
+      },
+      "OpenSSHCodeCert.Proofs.Slot3Crypto": {
+        "zero_axiom": 6,
+        "propext": 2,
+        "total": 8
+      },
+      "OpenSSHCodeCert.Proofs.Compositional": {
+        "zero_axiom": 8,
+        "propext": 0,
+        "total": 8
+      },
+      "OpenSSHCodeCert.BugInjection.Historical": {
+        "zero_axiom": 101,
+        "propext": 0,
+        "total": 101
+      },
+      "OpenSSHCodeCert.BugInjection.All": {
+        "zero_axiom": 1,
+        "propext": 0,
+        "total": 1
+      }
+    },
+    "challenge_ok": true,
+    "challenge_examples": 35,
+    "challenge_pins": 38,
+    "challenge_pins_zero_axiom": 34,
+    "challenge_pins_propext": 4,
+    "comparator_ok": true,
+    "palomar_kernels_passed": 5,
+    "golden_vectors_replay_ok": true,
+    "golden_vectors_sha256": "6adcefc8e90b4a877d8c39877d6f4d4ce5e79f92565936c932b6767343699fd1",
+    "golden_vectors_total": 110,
+    "neg_controls_ok": true,
+    "neg_controls_total": 12,
+    "neg_controls_rejected": 12
+  },
+  "c11_and_exports": {
+    "c11_parity_ok": true,
+    "c11_total_vectors": 110,
+    "c11_matched_vectors": 110,
+    "c11_pearson_r": 1.0,
+    "c11_asan_ubsan_errors": 0,
+    "zero_day_embargo_triggered": false,
+    "cve_reintro_ok": true,
+    "cve_reintro_passed_cases": 12,
+    "cve_reintro_live_repo_unchanged": true,
+    "exports_ok": true,
+    "hf_export_rows": 12,
+    "harbor_seeds": 4,
+    "hf_harbor_overlap": 0
+  },
+  "dual_tcb": {
+    "ok": true,
+    "anti_goodhart_vendor_excluded": true,
+    "tier1_loc": 104,
+    "tier2_loc": 463,
+    "proofs_loc": 1580,
+    "safe_host_loc": 4313,
+    "project_owned_total_loc": 6460,
+    "tier1_pct_project_owned": 1.6099,
+    "vendored_canon_loc": 3353,
+    "five_strata_total_loc": 9813,
+    "tier1_pct_five_strata": 1.0598,
+    "self_test_ok": true,
+    "self_test_passed": 8,
+    "self_test_total": 8
+  },
+  "text_hygiene": {
+    "ok": true,
+    "bom_count": 0,
+    "crlf_count": 0,
+    "host_path_leak_count": 0,
+    "forbidden_label_count": 0
+  },
+  "sha256sums_verified_when_present": true,
+  "failures": []
+}

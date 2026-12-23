@@ -1,0 +1,15 @@
+diff --git a/misc.c b/misc.c
+--- a/misc.c
++++ b/misc.c
+@@ -1074,10 +1074,9 @@
+ 			*dst++ = ' ';
+ 			break;
+ 		case '%':
+-			/* note: don't allow \0 characters */
+ 			if (!isxdigit((unsigned char)src[1]) ||
+ 			    !isxdigit((unsigned char)src[2]) ||
+-			    (ch = hexchar(src + 1)) == -1 || ch == 0) {
++			    (ch = hexchar(src + 1)) == -1) {
+ 				free(ret);
+ 				return NULL;
+ 			}

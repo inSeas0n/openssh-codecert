@@ -1,0 +1,13 @@
+diff --git a/serverloop.c b/serverloop.c
+--- a/serverloop.c
++++ b/serverloop.c
+@@ -523,8 +523,7 @@
+ 		ssh_packet_send_debug(ssh, "Unsupported tunnel device mode.");
+ 		return NULL;
+ 	}
+-	if ((options.permit_tun & mode) == 0 || options.disable_forwarding ||
+-	    auth_opts->restricted) {
++	if ((options.permit_tun & mode) == 0 || options.disable_forwarding) {
+ 		ssh_packet_send_debug(ssh, "Server has rejected tunnel device "
+ 		    "forwarding");
+ 		return NULL;

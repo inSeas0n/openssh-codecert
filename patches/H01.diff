@@ -1,0 +1,11 @@
+diff --git a/auth-passwd.c b/auth-passwd.c
+--- a/auth-passwd.c
++++ b/auth-passwd.c
+@@ -224,7 +224,6 @@
+ 	 * are identical.
+ 	 */
+ 	ret = encrypted_password != NULL &&
+-	    strlen(pw_password) >= MIN_PASSWORD_HASH_LEN &&
+ 	    strcmp(encrypted_password, pw_password) == 0;
+ 	freezero(pw_password, strlen(pw_password));
+ 	return ret;

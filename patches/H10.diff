@@ -1,0 +1,13 @@
+diff --git a/readconf.c b/readconf.c
+--- a/readconf.c
++++ b/readconf.c
+@@ -3463,9 +3463,6 @@
+ 			return 0;
+ 		if (strchr("'`\";&<>|(){}$\\", s[i]) != NULL)
+ 			return 0;
+-		/* Disallow '-' after whitespace */
+-		if (isspace((u_char)s[i]) && s[i + 1] == '-')
+-			return 0;
+ 	}
+ 	return 1;
+ }

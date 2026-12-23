@@ -1,0 +1,44 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "@type": "SoftwareSourceCode",
+  "name": "OpenSSHCodeCert: Pure-Init Lean 4.37.0 & C11 ASan/UBSan Real-Code Formal Verification Suite for openssh/openssh-portable (V_10_6_P2)",
+  "version": "1.0.0",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "license": [
+    "https://spdx.org/licenses/MIT",
+    "https://spdx.org/licenses/CC0-1.0",
+    "https://spdx.org/licenses/CC-BY-4.0"
+  ],
+  "codeRepository": "https://github.com/inSeas0n/openssh-codecert",
+  "url": "https://jordanendres.com",
+  "programmingLanguage": [
+    "Lean 4",
+    "C11",
+    "Python"
+  ],
+  "runtimePlatform": "Lean 4.37.0 (Pure Init) + clang-18 C11 (ASan+UBSan) + Python 3",
+  "author": [
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0009-0007-1081-324X",
+      "givenName": "Jordan D.",
+      "familyName": "Endres",
+      "email": "jdendres93@gmail.com",
+      "url": "https://jordanendres.com"
+    }
+  ],
+  "keywords": [
+    "OpenSSH",
+    "SSH-2",
+    "C11",
+    "Lean 4",
+    "formal verification",
+    "bug injection",
+    "AddressSanitizer",
+    "UndefinedBehaviorSanitizer",
+    "ConstellationCore",
+    "Palomar"
+  ],
+  "description": "Pure-Init Lean 4 (v4.37.0, 0 Mathlib, 0 sorry) real-code formal verification and C11 ASan+UBSan BugInjection suite for openssh/openssh-portable tag V_10_6_P2 (commit d449e662b6b8b8cb20e852d8084c269af1c5e8f1) consuming ConstellationCore v1.4.0 (ByteSec, Protocol, CryptoPrim, MemLayout, CertComb): 136 project-owned public theorems (132 zero-axiom, 4 [propext]) + 193 vendored canon = 329 total, 35 Challenge.lean examples / 38 axiom pins (5/5 Palomar kernels), 110/110 live parity vectors (r = 1.0, 0 sanitizer errors), 12/12 isolated TempDir CVE-reintro kills, 12/12 lowercase neg/ rejections, and 1.6099% Tier-1 Dual-TCB (104 / 6,460 project LOC; 9,813 full-repo LOC, 1.0598%). Independent personal research by Jordan D. Endres with AI assistance from Gemini 4 Neon (XHigh); not affiliated with, endorsed by, or sponsored by the OpenSSH Project, the OpenBSD Foundation, Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio."
+}

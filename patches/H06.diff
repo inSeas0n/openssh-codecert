@@ -1,0 +1,28 @@
+diff --git a/kex.c b/kex.c
+--- a/kex.c
++++ b/kex.c
+@@ -233,11 +233,6 @@
+ {
+ 	int r;
+ 
+-	/* If in strict mode, any unexpected message is an error */
+-	if ((ssh->kex->flags & KEX_INITIAL) && ssh->kex->kex_strict) {
+-		ssh_packet_disconnect(ssh, "strict KEX violation: "
+-		    "unexpected packet type %u (seqnr %u)", type, seq);
+-	}
+ 	error_f("type %u seq %u", type, seq);
+ 	if ((r = sshpkt_start(ssh, SSH2_MSG_UNIMPLEMENTED)) != 0 ||
+ 	    (r = sshpkt_put_u32(ssh, seq)) != 0 ||
+diff --git a/packet.c b/packet.c
+--- a/packet.c
++++ b/packet.c
+@@ -1901,9 +1901,6 @@
+ 		 * explicitly by the KEX dispatch table or they will generate
+ 		 * protocol errors.
+ 		 */
+-		if (ssh->kex != NULL &&
+-		    (ssh->kex->flags & KEX_INITIAL) && ssh->kex->kex_strict)
+-			return 0;
+ 		/* Implicitly handle transport-level messages */
+ 		switch (*typep) {
+ 		case SSH2_MSG_IGNORE:

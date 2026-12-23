@@ -1,0 +1,22 @@
+diff --git a/session.c b/session.c
+--- a/session.c
++++ b/session.c
+@@ -2149,8 +2149,7 @@
+ 	if ((r = sshpkt_get_end(ssh)) != 0)
+ 		sshpkt_fatal(ssh, r, "%s: parse packet", __func__);
+ 	if (!auth_opts->permit_agent_forwarding_flag ||
+-	    !options.allow_agent_forwarding ||
+-	    options.disable_forwarding) {
++	    !options.allow_agent_forwarding) {
+ 		debug_f("agent forwarding disabled");
+ 		return 0;
+ 	}
+@@ -2546,7 +2545,7 @@
+ 		ssh_packet_send_debug(ssh, "X11 forwarding disabled by key options.");
+ 		return 0;
+ 	}
+-	if (!options.x11_forwarding || options.disable_forwarding) {
++	if (!options.x11_forwarding) {
+ 		debug("X11 forwarding disabled in server configuration file.");
+ 		return 0;
+ 	}

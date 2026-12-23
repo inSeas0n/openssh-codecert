@@ -1,0 +1,18 @@
+diff --git a/ssh-agent.c b/ssh-agent.c
+--- a/ssh-agent.c
++++ b/ssh-agent.c
+@@ -1812,14 +1812,10 @@
+ 
+ 	if (strcmp(name, "session-bind@openssh.com") == 0) {
+ 		success = process_ext_session_bind(e);
+-	} else if (locked) {
+-		debug_f("attempt to use extension \"%s\" while locked", name);
+-		goto generic_fail;
+ 	} else if (strcmp(name, "query") == 0) {
+ 		replied = success = process_ext_query(e);
+ 	} else {
+ 		debug_f("unsupported extension \"%s\"", name);
+- generic_fail:
+ 		free(name);
+ 		send_status(e, 0);
+ 		return;

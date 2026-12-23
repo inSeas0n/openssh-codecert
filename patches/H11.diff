@@ -1,0 +1,16 @@
+diff --git a/sshkey.c b/sshkey.c
+--- a/sshkey.c
++++ b/sshkey.c
+@@ -2459,11 +2459,7 @@
+ 		*reason = "Certificate invalid: expired";
+ 		return SSH_ERR_KEY_CERT_INVALID;
+ 	}
+-	if (k->cert->nprincipals == 0) {
+-		*reason = "Certificate lacks principal list";
+-		return SSH_ERR_KEY_CERT_INVALID;
+-	}
+-	if (name == NULL)
++	if (k->cert->nprincipals == 0 || name == NULL)
+ 		return 0; /* principal matching not requested */
+ 
+ 	principal_matches = 0;

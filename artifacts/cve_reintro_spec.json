@@ -1,0 +1,354 @@
+{
+  "schema_version": "openssh-cve-reintro-spec-v1",
+  "upstream_repo": "https://github.com/openssh/openssh-portable",
+  "upstream_tag": "V_10_6_P2",
+  "upstream_commit": "d449e662b6b8b8cb20e852d8084c269af1c5e8f1",
+  "language": "c",
+  "compiler": "WSL2 Ubuntu clang-18 -std=c11 -O1 -g -fsanitize=address,undefined -fno-sanitize=function -fno-omit-frame-pointer -Werror=implicit-function-declaration",
+  "patch_cwd": "third_party/openssh-portable",
+  "verifier_cwd": ".",
+  "timeout_sec": 180,
+  "copy_ignore": [
+    ".git",
+    ".lake",
+    ".github",
+    "__pycache__",
+    ".pytest_cache",
+    ".ruff_cache",
+    "assets",
+    "comparator",
+    "docs",
+    "lean",
+    "tests",
+    "regress",
+    "contrib",
+    "m4"
+  ],
+  "cases": [
+    {
+      "case_id": "H01",
+      "id": "H01",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2026-123158",
+      "target_file": "auth-passwd.c",
+      "target_files": [
+        "auth-passwd.c"
+      ],
+      "description": "Revert strlen(pw_password) >= MIN_PASSWORD_HASH_LEN (4) floor check in sys_auth_passwd (auth-passwd.c).",
+      "patch": "patches/H01.diff",
+      "patch_sha256": "d0dd29f8941da490cbbaf5d7678d5418bc58d480113785b65a425121b430f4b4",
+      "patch_cwd": "third_party/openssh-portable",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H01"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "OpenSSHCodeCert.BugInjection.Historical.H01.buggy_not_safe",
+      "expected_witness_token": "WITNESS_H01_PASSWD_SHORT_HASH_BYPASS",
+      "expected_tokens": [
+        "WITNESS_H01_PASSWD_SHORT_HASH_BYPASS"
+      ]
+    },
+    {
+      "case_id": "H02",
+      "id": "H02",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2026-106586",
+      "target_file": "auth-options.c",
+      "target_files": [
+        "auth-options.c"
+      ],
+      "description": "Revert OPTFLAG_OR(restricted) propagation in sshauthopt_merge (auth-options.c).",
+      "patch": "patches/H02.diff",
+      "patch_sha256": "cfe180d320124797ba8a2db284eaeee228ef904000d380bb5d85322a4de13012",
+      "patch_cwd": "third_party/openssh-portable",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H02"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "OpenSSHCodeCert.BugInjection.Historical.H02.buggy_not_safe",
+      "expected_witness_token": "WITNESS_H02_AUTHOPT_RESTRICT_DROP",
+      "expected_tokens": [
+        "WITNESS_H02_AUTHOPT_RESTRICT_DROP"
+      ]
+    },
+    {
+      "case_id": "H03",
+      "id": "H03",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2026-106587",
+      "target_file": "servconf.c",
+      "target_files": [
+        "servconf.c"
+      ],
+      "description": "Revert preauth CLEAR_ON_NONE clearing of authorized_principals_file, trusted_user_ca_keys, and banner in copy_set_server_options (servconf.c).",
+      "patch": "patches/H03.diff",
+      "patch_sha256": "567f27ce02071a3d7be85d524177be374af856a052561b4895f43e67d6ff8c1c",
+      "patch_cwd": "third_party/openssh-portable",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H03"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "OpenSSHCodeCert.BugInjection.Historical.H03.buggy_not_safe",
+      "expected_witness_token": "WITNESS_H03_SERVCONF_NONE_NOT_CLEARED",
+      "expected_tokens": [
+        "WITNESS_H03_SERVCONF_NONE_NOT_CLEARED"
+      ]
+    },
+    {
+      "case_id": "H04",
+      "id": "H04",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2026-73283",
+      "target_file": "serverloop.c",
+      "target_files": [
+        "serverloop.c"
+      ],
+      "description": "Revert auth_opts->restricted enforcement in server_request_tun (serverloop.c).",
+      "patch": "patches/H04.diff",
+      "patch_sha256": "424d7f436d898ccc8d13998be8ed886698bd949c35a4b1ce60e504e82c66c1c6",
+      "patch_cwd": "third_party/openssh-portable",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H04"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "OpenSSHCodeCert.BugInjection.Historical.H04.buggy_not_safe",
+      "expected_witness_token": "WITNESS_H04_TUN_RESTRICT_BYPASS",
+      "expected_tokens": [
+        "WITNESS_H04_TUN_RESTRICT_BYPASS"
+      ]
+    },
+    {
+      "case_id": "H05",
+      "id": "H05",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2025-26466",
+      "target_file": "packet.c",
+      "target_files": [
+        "packet.c"
+      ],
+      "description": "Revert preauth and active-KEX SSH2_MSG_PONG suppression in ssh_packet_read_poll_seqnr (packet.c).",
+      "patch": "patches/H05.diff",
+      "patch_sha256": "3a2079a27a8de020ad06aad171fe59c0e26090a1c59adec634080c591bd15361",
+      "patch_cwd": "third_party/openssh-portable",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H05"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "OpenSSHCodeCert.BugInjection.Historical.H05.buggy_not_safe",
+      "expected_witness_token": "WITNESS_H05_PREAUTH_PING_PONG",
+      "expected_tokens": [
+        "WITNESS_H05_PREAUTH_PING_PONG"
+      ]
+    },
+    {
+      "case_id": "H06",
+      "id": "H06",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2023-48795",
+      "target_file": "kex.c",
+      "target_files": [
+        "kex.c",
+        "packet.c"
+      ],
+      "description": "Revert Terrapin strict KEX extraneous transport message guard in packet.c and kex.c.",
+      "patch": "patches/H06.diff",
+      "patch_sha256": "a1c4010702e5e9d765a010cf3ddb657da0ba6ea0f95572abf3dabf0776d01a59",
+      "patch_cwd": "third_party/openssh-portable",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H06"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "OpenSSHCodeCert.BugInjection.Historical.H06.buggy_not_safe",
+      "expected_witness_token": "WITNESS_H06_STRICT_KEX_EXTRANEOUS",
+      "expected_tokens": [
+        "WITNESS_H06_STRICT_KEX_EXTRANEOUS"
+      ]
+    },
+    {
+      "case_id": "H07",
+      "id": "H07",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2025-32728",
+      "target_file": "session.c",
+      "target_files": [
+        "session.c"
+      ],
+      "description": "Revert options.disable_forwarding override in session_auth_agent_req and session_setup_x11fwd (session.c).",
+      "patch": "patches/H07.diff",
+      "patch_sha256": "c88f28c3d98c060bed1b8efc4a12fb208f040cea53e35051ba95a3fe1756e85f",
+      "patch_cwd": "third_party/openssh-portable",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H07"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "OpenSSHCodeCert.BugInjection.Historical.H07.buggy_not_safe",
+      "expected_witness_token": "WITNESS_H07_DISABLE_FORWARDING_BYPASS",
+      "expected_tokens": [
+        "WITNESS_H07_DISABLE_FORWARDING_BYPASS"
+      ]
+    },
+    {
+      "case_id": "H08",
+      "id": "H08",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2025-26465",
+      "target_file": "sshconnect2.c",
+      "target_files": [
+        "sshconnect2.c"
+      ],
+      "description": "Revert verify_host_key() != 0 check back to == -1 in verify_host_key_callback (sshconnect2.c).",
+      "patch": "patches/H08.diff",
+      "patch_sha256": "ee4e577a671f8ea610271750e9232777bda123129debe67318de670c9514ffec",
+      "patch_cwd": "third_party/openssh-portable",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H08"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "OpenSSHCodeCert.BugInjection.Historical.H08.buggy_not_safe",
+      "expected_witness_token": "WITNESS_H08_HOSTKEY_VERIFY_RC_BYPASS",
+      "expected_tokens": [
+        "WITNESS_H08_HOSTKEY_VERIFY_RC_BYPASS"
+      ]
+    },
+    {
+      "case_id": "H09",
+      "id": "H09",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2025-61985",
+      "target_file": "misc.c",
+      "target_files": [
+        "misc.c"
+      ],
+      "description": "Revert percent-encoded NUL (%00) rejection (ch == 0) in urldecode (misc.c).",
+      "patch": "patches/H09.diff",
+      "patch_sha256": "4ba8e4973a7d913ec443cb66c3bff6febec1eefc828e4a3431943919be35b091",
+      "patch_cwd": "third_party/openssh-portable",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H09"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "OpenSSHCodeCert.BugInjection.Historical.H09.buggy_not_safe",
+      "expected_witness_token": "WITNESS_H09_URLDECODE_NUL_BYPASS",
+      "expected_tokens": [
+        "WITNESS_H09_URLDECODE_NUL_BYPASS"
+      ]
+    },
+    {
+      "case_id": "H10",
+      "id": "H10",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2026-35386",
+      "target_file": "readconf.c",
+      "target_files": [
+        "readconf.c"
+      ],
+      "description": "Revert whitespace-followed '-' rejection in ssh_valid_ruser (readconf.c).",
+      "patch": "patches/H10.diff",
+      "patch_sha256": "003e8b8e1362a2a15f7ba588dbd16684aeb0b7fa6a67372469b68d22ac6e4120",
+      "patch_cwd": "third_party/openssh-portable",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H10"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "OpenSSHCodeCert.BugInjection.Historical.H10.buggy_not_safe",
+      "expected_witness_token": "WITNESS_H10_RUSER_OPT_INJECT",
+      "expected_tokens": [
+        "WITNESS_H10_RUSER_OPT_INJECT"
+      ]
+    },
+    {
+      "case_id": "H11",
+      "id": "H11",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2024-7594",
+      "target_file": "sshkey.c",
+      "target_files": [
+        "sshkey.c"
+      ],
+      "description": "Revert fail-closed nprincipals == 0 rejection in sshkey_cert_check_authority (sshkey.c).",
+      "patch": "patches/H11.diff",
+      "patch_sha256": "860ac4a284f82aec9f2f9b3f7761c4384e138f911c4e318506515ce3254c8bf0",
+      "patch_cwd": "third_party/openssh-portable",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H11"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "OpenSSHCodeCert.BugInjection.Historical.H11.buggy_not_safe",
+      "expected_witness_token": "WITNESS_H11_CERT_EMPTY_PRINCIPALS",
+      "expected_tokens": [
+        "WITNESS_H11_CERT_EMPTY_PRINCIPALS"
+      ]
+    },
+    {
+      "case_id": "H12",
+      "id": "H12",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "advisory_id": "CVE-2026-73281",
+      "target_file": "ssh-agent.c",
+      "target_files": [
+        "ssh-agent.c"
+      ],
+      "description": "Revert locked-agent refusal of non-session-bind extensions in process_extension (ssh-agent.c).",
+      "patch": "patches/H12.diff",
+      "patch_sha256": "a7f407b70e1f15446523273370949f443aac4674f68620d7c242584233152559",
+      "patch_cwd": "third_party/openssh-portable",
+      "verifier_cmd": [
+        "python",
+        "scripts/run_cve_reintro.py",
+        "--verify-case",
+        "H12"
+      ],
+      "verifier_cwd": ".",
+      "lean_disproof_theorem": "OpenSSHCodeCert.BugInjection.Historical.H12.buggy_not_safe",
+      "expected_witness_token": "WITNESS_H12_LOCKED_AGENT_EXT_BYPASS",
+      "expected_tokens": [
+        "WITNESS_H12_LOCKED_AGENT_EXT_BYPASS"
+      ]
+    }
+  ]
+}

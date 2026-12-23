@@ -1,0 +1,54 @@
+{
+  "title": "OpenSSHCodeCert: Pure-Init Lean 4.37.0 & C11 ASan/UBSan Real-Code Formal Verification Suite for openssh/openssh-portable (V_10_6_P2)",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "publication_date": "2026-12-23",
+  "creators": [
+    {
+      "name": "Endres, Jordan D.",
+      "orcid": "0009-0007-1081-324X"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "description": "<p>Pure-<code>Init</code> Lean 4 (v4.37.0, 0 Mathlib, 0 <code>sorry</code>, 0 <code>native_decide</code>) real-code formal verification and non-vacuity <code>BugInjection/</code> disproof suite targeting <code>openssh/openssh-portable</code> pinned read-only at release tag <code>V_10_6_P2</code> (<code>OpenSSH_10.6p2</code>, commit <code>d449e662b6b8b8cb20e852d8084c269af1c5e8f1</code>, released 2026-11-05). Consuming verbatim vendored <code>ConstellationCore v1.4.0</code> across 5 pillars (<code>ByteSec</code>, <code>Protocol</code>, <code>CryptoPrim</code>, <code>MemLayout</code>, <code>CertComb</code>; 26 refs), <code>OpenSSHCodeCert</code> formalizes twelve already-patched historical C11 advisories (<code>H01</code>–<code>H12</code>) across Authentication &amp; Server Configuration, SSH Transport, Strict KEX &amp; Forwarding, and URI, Username, Certificate &amp; Agent Boundaries.</p><p>Across 51 positive Pure-<code>Init</code> Lean modules under <code>lean/</code> (50 project-owned + 1 verbatim vendored <code>ConstellationCoreSingle.lean</code>, 161/161 Lake jobs), the campaign establishes <strong>136</strong> audited project-owned public theorems (<strong>132</strong> zero-axiom <code>[]</code>, <strong>4</strong> <code>[propext]</code>, 0 <code>Classical.choice</code>, 0 <code>Quot.sound</code>) plus <strong>193</strong> vendored canon theorems (<strong>329</strong> public theorems total), <strong>35</strong> anonymous headline restatements with <strong>38</strong> <code>#guard_msgs</code> axiom pins in <code>lean/Challenge.lean</code> replayed across <strong>5/5</strong> independent Lean 4 kernels (<code>con-leche</code>, <code>con-ron</code>, <code>lean-kernel-challenge</code>, <code>leanchecker-paranoid</code>, <code>nanoda_bin</code>), <strong>12/12</strong> lowercase failing negative controls under <code>lean/neg/</code>, <strong>110/110</strong> live WSL2 <code>clang-18</code> C11 ASan+UBSan differential parity vectors (<code>agreement_rate = 1.0</code>, <code>pearson_r = 1.0</code>, 0 sanitizer errors, <code>PASS_EXACT_PARITY</code>), and <strong>12/12</strong> isolated <code>TemporaryDirectory()</code> CVE-reintroduction kills (<code>live_repo_unchanged = true</code>). Anti-Goodhart Dual-TCB accounting places Tier-1 security specifications at <strong>1.6099%</strong> (104 / 6,460 project-owned code LOC; 4-strata disjoint sum 104 + 463 + 1,580 + 4,313 = 6,460 LOC, excluding 3,353 LOC vendored canon; 5-strata repo total 9,813 LOC, full-repo ratio 1.0598%).</p><p><strong>Attribution &amp; Non-Affiliation:</strong> Independent personal research by Jordan D. Endres (ORCID 0009-0007-1081-324X) with AI assistance from Gemini 4 Neon (XHigh); all Lean proofs, disproofs, negative controls, C11 ASan+UBSan differential parity checks, isolated CVE-reintroduction runs, and 5-kernel replays were independently machine-verified. Not affiliated with, endorsed by, or sponsored by the OpenSSH Project, the OpenBSD Foundation, Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio. Code is licensed MIT, data/receipts CC0-1.0, and documentation CC-BY-4.0.</p>",
+  "keywords": [
+    "OpenSSH",
+    "SSH-2",
+    "C11",
+    "Lean 4",
+    "formal verification",
+    "bug injection",
+    "AddressSanitizer",
+    "UndefinedBehaviorSanitizer",
+    "ConstellationCore",
+    "Palomar"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://jordanendres.com",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.25448872",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25552947",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25482274",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/openssh/openssh-portable",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ]
+}

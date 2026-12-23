@@ -1,0 +1,12 @@
+diff --git a/sshconnect2.c b/sshconnect2.c
+--- a/sshconnect2.c
++++ b/sshconnect2.c
+@@ -100,7 +100,7 @@
+ 		    sshkey_ssh_name(hostkey));
+ 	}
+ 	if (verify_host_key(xxx_host, (struct sockaddr *)&xxx_hostaddr, hostkey,
+-	    xxx_conn_info) != 0)
++	    xxx_conn_info) == -1)
+ 		fatal("Host key verification failed.");
+ 	return 0;
+ }

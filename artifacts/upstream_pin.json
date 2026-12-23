@@ -1,0 +1,98 @@
+{
+  "schema_version": "1.0",
+  "repository": "https://github.com/openssh/openssh-portable",
+  "tag": "V_10_6_P2",
+  "version": "OpenSSH_10.6p2",
+  "commit": "d449e662b6b8b8cb20e852d8084c269af1c5e8f1",
+  "license": "BSD-2-Clause AND ISC AND Beerware (OpenSSH LICENCE)",
+  "license_file": "LICENCE",
+  "license_sha256_lf": "5bb5b160726ef5756e4f32fe95b35249c294962419650f48d05134b486d27ccb",
+  "file_count": 17,
+  "files": {
+    "LICENCE": {
+      "sha256_lf": "5bb5b160726ef5756e4f32fe95b35249c294962419650f48d05134b486d27ccb",
+      "bytes_lf": 21140,
+      "lines_lf": 412
+    },
+    "auth-options.c": {
+      "sha256_lf": "03016c44eb9f19b0bafae58622d59b029a0ae4c3b75f08b8ffdf20f170cd84f6",
+      "bytes_lf": 24064,
+      "lines_lf": 911
+    },
+    "channels.c": {
+      "sha256_lf": "4307c7c646b06301b1098f0575761660df654289b1c91dc833aead339793bb56",
+      "bytes_lf": 154940,
+      "lines_lf": 5506
+    },
+    "kex.c": {
+      "sha256_lf": "401d756e1043cb812c81c48cd637d243bc4b46b3df5b1a5a5623aa53bd1962bb",
+      "bytes_lf": 40217,
+      "lines_lf": 1481
+    },
+    "kexc25519.c": {
+      "sha256_lf": "d0e4bdd8c338f1f6f72c04be9af0bef2f878f19b1bf594993f67ec90fcb96f38",
+      "bytes_lf": 5891,
+      "lines_lf": 199
+    },
+    "kexmlkem768x25519.c": {
+      "sha256_lf": "0fbdf9f4baeab94f58cd420a85ac9fe7d8a6f5a049ddda2e3285500a5572cf84",
+      "bytes_lf": 7942,
+      "lines_lf": 261
+    },
+    "match.c": {
+      "sha256_lf": "442a26d8461908406d7ccf2410df434f391c0c0cf7cff9770ff3cbc2fda01ec4",
+      "bytes_lf": 10941,
+      "lines_lf": 406
+    },
+    "misc.c": {
+      "sha256_lf": "2810682247cf51463873750a6b280e7b05581e4e61114c98cfe24b02ce7d4be1",
+      "bytes_lf": 73890,
+      "lines_lf": 3352
+    },
+    "packet.c": {
+      "sha256_lf": "b494a1cefb3e35f5346c9be0644bbafd4ed513be86c753547b7ccc7a164c2288",
+      "bytes_lf": 85461,
+      "lines_lf": 3138
+    },
+    "readconf.c": {
+      "sha256_lf": "437a1eadeb24e4f814265caa61f5266c1aa7fd62cfa04fc1cac9c64f860f9dff",
+      "bytes_lf": 114549,
+      "lines_lf": 3968
+    },
+    "srclimit.c": {
+      "sha256_lf": "5ed120e6508bc1619803cca4b90cc02e19ae205193e73ed457b4bc01fc960f43",
+      "bytes_lf": 15309,
+      "lines_lf": 502
+    },
+    "sshbuf-getput-basic.c": {
+      "sha256_lf": "cb058d090bbd5907c2410e4d08615a984d8aaef0be6d1cd99125b1e363021439",
+      "bytes_lf": 13280,
+      "lines_lf": 669
+    },
+    "sshbuf.c": {
+      "sha256_lf": "13125f4f6e3ae0e09ac82edb0d2ed85c293f8c6df291c1eb70bf0ba84159439b",
+      "bytes_lf": 10675,
+      "lines_lf": 447
+    },
+    "sshconnect2.c": {
+      "sha256_lf": "f964fb728dbc29f202ad0211e4525a3fd6b04f2af78878ff451bbf8fb4b08df1",
+      "bytes_lf": 70476,
+      "lines_lf": 2508
+    },
+    "sshd-session.c": {
+      "sha256_lf": "2092d6943f8e40effae3860be266fc7228e74956445886beffc221989e56d7f8",
+      "bytes_lf": 38111,
+      "lines_lf": 1359
+    },
+    "sshkey.c": {
+      "sha256_lf": "6b314fada01380e66b5f51ab3918f06adb207733fe3cc4c5b0829452a360c065",
+      "bytes_lf": 93387,
+      "lines_lf": 3732
+    },
+    "version.h": {
+      "sha256_lf": "77a00bea909eab0190e68baaae661beb25f40f148c6b079834b79a0b7693f7fc",
+      "bytes_lf": 172,
+      "lines_lf": 6
+    }
+  }
+}

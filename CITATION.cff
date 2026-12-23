@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: "If you use OpenSSHCodeCert or its BugInjection disproof and C11 ASan+UBSan parity suite, please cite it as below."
+type: software
+title: "OpenSSHCodeCert: Pure-Init Lean 4.37.0 & C11 ASan/UBSan Real-Code Formal Verification Suite for openssh/openssh-portable (V_10_6_P2)"
+version: "1.0.0"
+date-released: "2026-12-23"
+license:
+  - "MIT"
+  - "CC0-1.0"
+  - "CC-BY-4.0"
+repository-code: "https://github.com/inSeas0n/openssh-codecert"
+url: "https://jordanendres.com"
+authors:
+  - family-names: "Endres"
+    given-names: "Jordan D."
+    email: "jdendres93@gmail.com"
+    orcid: "https://orcid.org/0009-0007-1081-324X"
+keywords:
+  - "OpenSSH"
+  - "SSH-2"
+  - "C11"
+  - "Lean 4"
+  - "formal verification"
+  - "bug injection"
+  - "AddressSanitizer"
+  - "UndefinedBehaviorSanitizer"
+  - "ConstellationCore"
+  - "Palomar"
+abstract: >-
+  Pure-Init Lean 4 (v4.37.0, 0 Mathlib, 0 sorry, 0 native_decide) real-code formal verification
+  and non-vacuity BugInjection disproof campaign targeting openssh/openssh-portable tag V_10_6_P2
+  (OpenSSH_10.6p2, commit d449e662b6b8b8cb20e852d8084c269af1c5e8f1, released 2026-11-05) across
+  twelve historical C11 advisories (H01-H12) spanning Authentication & Server Configuration, SSH
+  Transport, Strict KEX & Forwarding, and URI, Username, Certificate & Agent Boundaries. Consumes
+  verbatim vendored ConstellationCore v1.4.0 across 5 pillars (ByteSec, Protocol, CryptoPrim,
+  MemLayout, CertComb; 26 refs), proving 136 audited project-owned public theorems (132 zero-axiom
+  [], 4 [propext], 0 Classical.choice, 0 Quot.sound) plus 193 vendored canon theorems (329 public
+  theorems total), 35 anonymous Challenge.lean mirrors with 38 #guard_msgs axiom pins replayed
+  across 5/5 independent Lean 4 kernels, 12/12 lowercase failing negative controls, 110/110 live
+  clang-18 C11 ASan+UBSan differential parity vectors (r = 1.0, 0 sanitizer errors,
+  PASS_EXACT_PARITY), 12/12 isolated TempDir CVE-reintroduction kills (live_repo_unchanged = true),
+  and an Anti-Goodhart Dual-TCB Tier-1 specification boundary of 1.6099% (104 / 6,460 project-owned
+  LOC; 1.0598% across 9,813 full-repo LOC including 3,353 LOC vendored canon). Independent personal
+  research by Jordan D. Endres with AI assistance from Gemini 4 Neon (XHigh); not affiliated with,
+  endorsed by, or sponsored by the OpenSSH Project, the OpenBSD Foundation, Google LLC, Google
+  DeepMind, Alphabet Inc., or Springer Nature / Nature Portfolio.

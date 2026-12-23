@@ -1,0 +1,87 @@
+{
+  "schema_version": "codecert-bench-seeds-v1",
+  "project": "OpenSSHCodeCert",
+  "upstream_tag": "V_10_6_P2",
+  "upstream_commit": "d449e662b6b8b8cb20e852d8084c269af1c5e8f1",
+  "core_cve_overlap_count": 0,
+  "seed_count": 4,
+  "seeds": [
+    {
+      "seed_id": "seed-c-s1-openssh-preauth-packet-limit",
+      "slot": "S1",
+      "advisory_id": "OPENSSH-HARDENING-2025-CA313FEF",
+      "upstream_repo": "https://github.com/openssh/openssh-portable",
+      "upstream_tag": "V_10_6_P2",
+      "upstream_commit": "d449e662b6b8b8cb20e852d8084c269af1c5e8f1",
+      "fix_commit": "ca313fef2deed90668fe0706da8529310092d1dd",
+      "fixed_date": "2025-12-30",
+      "language": "c",
+      "target_files": [
+        "packet.c"
+      ],
+      "target_symbols": [
+        "ssh_packet_need_rekeying",
+        "ssh_packet_read_poll2",
+        "ssh_packet_set_rekey_limits"
+      ],
+      "summary": "Enforce maximum packet and cipher block ceilings during pre-authentication phase before rekeying is available."
+    },
+    {
+      "seed_id": "seed-c-s2-openssh-kdf-rounds-cap",
+      "slot": "S2",
+      "advisory_id": "OPENSSH-HARDENING-2026-F938C78D",
+      "upstream_repo": "https://github.com/openssh/openssh-portable",
+      "upstream_tag": "V_10_6_P2",
+      "upstream_commit": "d449e662b6b8b8cb20e852d8084c269af1c5e8f1",
+      "fix_commit": "f938c78d490cb7556aa8ca1625e9b9bd1f963ed3",
+      "fixed_date": "2026-10-01",
+      "language": "c",
+      "target_files": [
+        "sshkey.c"
+      ],
+      "target_symbols": [
+        "sshkey_private_deserialize",
+        "sshkey_private_to_blob2"
+      ],
+      "summary": "Enforce maximum KDF rounds bound (1<<20) when parsing or serializing OpenSSH-format private keys to prevent unbounded CPU exhaustion."
+    },
+    {
+      "seed_id": "seed-c-s3-openssh-scp-nul-filename",
+      "slot": "S3",
+      "advisory_id": "OPENSSH-HARDENING-2026-E27B6CC2",
+      "upstream_repo": "https://github.com/openssh/openssh-portable",
+      "upstream_tag": "V_10_6_P2",
+      "upstream_commit": "d449e662b6b8b8cb20e852d8084c269af1c5e8f1",
+      "fix_commit": "e27b6cc2e6e8ba03808f7078740e5ba800515d4d",
+      "fixed_date": "2026-09-27",
+      "language": "c",
+      "target_files": [
+        "scp.c"
+      ],
+      "target_symbols": [
+        "sink",
+        "okname"
+      ],
+      "summary": "Reject embedded NUL bytes in received legacy scp -O protocol filenames."
+    },
+    {
+      "seed_id": "seed-c-s4-openssh-seccomp-mremap",
+      "slot": "S4",
+      "advisory_id": "OPENSSH-HARDENING-2026-769728B8",
+      "upstream_repo": "https://github.com/openssh/openssh-portable",
+      "upstream_tag": "V_10_6_P2",
+      "upstream_commit": "d449e662b6b8b8cb20e852d8084c269af1c5e8f1",
+      "fix_commit": "769728b835f19a2d5cb69062f21c8a30fbdca9a1",
+      "fixed_date": "2026-09-03",
+      "language": "c",
+      "target_files": [
+        "sandbox-seccomp-filter.c"
+      ],
+      "target_symbols": [
+        "ssh_sandbox_child",
+        "ssh_sandbox_init"
+      ],
+      "summary": "Restrict Linux seccomp-bpf sandbox mremap(2) flags strictly to MREMAP_MAYMOVE, rejecting MREMAP_FIXED."
+    }
+  ]
+}

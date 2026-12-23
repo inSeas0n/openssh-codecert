@@ -1,0 +1,17 @@
+# OpenSSHCodeCert — Pure-Init Lean 4.37.0 & C11 ASan/UBSan Verification of openssh/openssh-portable (V_10_6_P2)
+> Real-code formal verification and 12/12 historical CVE BugInjection campaign targeting openssh/openssh-portable tag V_10_6_P2 (OpenSSH_10.6p2, d449e662b6b8b8cb20e852d8084c269af1c5e8f1, 2026-11-05), consuming verbatim ConstellationCore v1.4.0 (5 pillars: ByteSec, Protocol, CryptoPrim, MemLayout, CertComb; 26 refs).
+> Author: Jordan D. Endres (Independent Researcher, Madison, WI, ORCID 0009-0007-1081-324X, https://jordanendres.com). AI: Gemini 4 Neon (XHigh). Independent research; not affiliated with OpenSSH Project, OpenBSD Foundation, Google/DeepMind/Alphabet, or Springer Nature.
+
+## Verified Metrics (0 B GPU)
+- Lean 4.37.0 (`lake_dir = "lean"`): 51 positive modules (50 project + 1 vendored `ConstellationCoreSingle.lean` v1.4.0, 161/161 Lake jobs, 0 Mathlib, 0 sorry, 0 native_decide)
+- Theorems: 136 project public theorems (132 `[]`, 4 `[propext]`, 0 Classical.choice, 0 Quot.sound) + 193 canon = 329 public total
+- Palomar `lean/Challenge.lean`: 35 `example`s, 38 `#guard_msgs` pins (34 `[]`, 4 `[propext]`); 5/5 kernels `KERNEL_PARANOID` (con-leche, con-ron, lean-kernel-challenge, leanchecker-paranoid, nanoda_bin)
+- Live clang-18 ASan+UBSan C11 parity (`V_10_6_P2`): 110/110 vectors (56 accept / 54 reject, `r = 1.0`, 0 sanitizer errors, `PASS_EXACT_PARITY`, `zero_day_embargo_triggered = false`)
+- `BugInjection/` & TempDir CVE-reintro: 12/12 disproved (`0 sorry`) & 12/12 `PASS_BUG_CAUGHT` (`live_repo_unchanged = true`; 6 public API, 2 linked internal, 4 TU include)
+- Anti-Goodhart Dual TCB (63 files): Tier-1 104 LOC (`1.6099% <= 5.00%` of 6,460 project LOC) + Tier-2 463 + Proofs 1,580 + Host 4,313 = 6,460; + 3,353 vendor excluded = 9,813 full (`1.0598%`)
+- Controls & exports: 12/12 lowercase `lean/neg/neg_01..12.lean` fail (`rc = 1`); 8/8 `trust_audit` self-tests; 17 pinned upstream files; 12 HF rows + 4 disjoint Harbor seeds (`S1`-`S4`, 9 symbols, 0 overlap)
+
+## Key Repo-Relative Files
+- `lean/Challenge.lean` & `lean/OpenSSHCodeCert/Spec/SecuritySpec.lean`: Palomar pins (35 examples, 38 pins) & 104-LOC Tier-1 spec (`H01`-`H12`)
+- `docs/REPORT.md` & `docs/TRUSTED_BASE.md`: Technical report & Anti-Goodhart Dual-TCB / white-box boundary audit
+- `scripts/verify_all.py`, `comparator.json`, `formalization.yaml`, `SECURITY.md`: Deterministic `--strict` verifier, Palomar v0.4 metadata & OpenSSH disclosure policy
